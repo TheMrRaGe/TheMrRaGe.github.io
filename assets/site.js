@@ -197,7 +197,9 @@
       filters.appendChild(b);
     });
     render();
-    const hit = P.find((p) => p.id === location.hash.slice(1));
+    const old = { horror: "the-telling", "night-pages": "the-telling" }; // links to earlier names
+    const tag = old[location.hash.slice(1)] || location.hash.slice(1);
+    const hit = P.find((p) => p.id === tag);
     if (hit) openSheet(hit);
   }
 
